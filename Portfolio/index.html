@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10111a">
+  <meta name="description" content="Sami's portfolio — video editor, graphic designer, and online store owner from Pakistan.">
+  <title>Sami — Creative Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10111a;
+      --surface: #191a26;
+      --surface-light: #202131;
+      --text: #f5f3f8;
+      --muted: #aaa9b8;
+      --accent: #b8f36b;
+      --accent-ink: #19220e;
+      --line: rgba(255, 255, 255, .1);
+      --font: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .section-label { display: flex; align-items: center; gap: 10px; }
+    .section-icon, .skill-icon {
+      display: inline-grid;
+      flex: 0 0 auto;
+      place-items: center;
+      color: var(--accent);
+      background: rgba(184,243,107,.1);
+    }
+    .section-icon { width: 34px; height: 34px; border: 1px solid rgba(184,243,107,.2); border-radius: 10px; }
+    .section-icon svg { width: 17px; height: 17px; }
+    .skill-icon { width: 42px; height: 42px; border-radius: 12px; transition: transform .25s ease, background .25s ease; }
+    .skill-icon svg { width: 21px; height: 21px; }
+    svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.045em; }
+    .section-copy { max-width: 600px; margin-bottom: 42px; color: var(--muted); }
+
+    header {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      right: 0;
+      left: 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.18rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 28px; color: var(--muted); font-size: .9rem; }
+    .nav-links a { position: relative; transition: color .2s ease; }
+    .nav-links a::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      background: var(--accent);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .22s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 680px;
+      align-items: center;
+      overflow: hidden;
+      padding: 130px 0 90px;
+      background:
+        radial-gradient(ellipse at 80% 40%, rgba(184,243,107,.12), transparent 30%),
+        radial-gradient(ellipse at 20% 90%, rgba(116,92,210,.15), transparent 35%),
+        var(--bg);
+    }
+    .hero::after {
+      position: absolute;
+      right: 5%;
+      bottom: -230px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(184,243,107,.13);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 48px rgba(184,243,107,.025), 0 0 0 96px rgba(184,243,107,.02);
+      pointer-events: none;
+      animation: orbit 24s linear infinite;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; animation: hero-enter .8s cubic-bezier(.2,.75,.25,1) both; }
+    .hero h1 { margin-bottom: 20px; font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: .94; letter-spacing: -.075em; }
+    .hero h1 span { color: var(--accent); }
+    .hero-copy { max-width: 590px; margin-bottom: 32px; color: #c0bfcc; font-size: clamp(1rem, 2vw, 1.2rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 700;
+      transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .button:hover, .button:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(184,243,107,.13); }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+    .button.secondary:hover { background: var(--surface-light); }
+
+    section { padding: 100px 0; }
+    .intro-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 70px; align-items: start; }
+    .intro-card { padding: 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
+    .intro-card:hover { transform: translateY(-5px); border-color: rgba(184,243,107,.45); box-shadow: 0 18px 44px rgba(0,0,0,.2); }
+    .intro-card .initial { display: grid; width: 64px; height: 64px; margin-bottom: 24px; place-items: center; border-radius: 18px; background: var(--accent); color: var(--accent-ink); font-size: 1.8rem; font-weight: 800; transition: transform .3s cubic-bezier(.2,.75,.25,1); }
+    .intro-card:hover .initial { transform: rotate(-8deg) scale(1.06); }
+    .intro-card p { margin-bottom: 8px; color: var(--muted); }
+    .intro-card strong { color: var(--text); }
+    .intro-text { margin-top: 24px; color: #c0bfcc; font-size: 1.07rem; }
+    .intro-text p:last-child { margin-bottom: 0; }
+
+    .education { background: #14151f; }
+    .grade-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .grade {
+      min-height: 116px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: transform .24s ease, border-color .24s ease, background .24s ease, box-shadow .24s ease;
+    }
+    .grade:hover { transform: translateY(-4px); border-color: rgba(184,243,107,.45); background: #1e2030; box-shadow: 0 12px 26px rgba(0,0,0,.16); }
+    .grade-number { display: block; margin-bottom: 12px; color: var(--accent); font-size: 1.2rem; font-weight: 800; }
+    .grade-result { color: var(--muted); font-size: .82rem; }
+    .grade-note { margin: 20px 0 0; color: var(--muted); font-size: .9rem; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { min-height: 230px; padding: 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
+    .skill-card:hover { transform: translateY(-6px); border-color: rgba(184,243,107,.45); box-shadow: 0 18px 40px rgba(0,0,0,.2); }
+    .skill-card:hover .skill-icon { transform: rotate(-6deg) scale(1.08); background: rgba(184,243,107,.18); }
+    .skill-index { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; color: var(--accent); font-size: .82rem; font-weight: 700; }
+    .skill-card h3 { margin-bottom: 10px; font-size: 1.35rem; }
+    .skill-card p { margin-bottom: 0; color: var(--muted); }
+    .contact { background: #14151f; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+    .contact-info { color: var(--muted); }
+    .contact-number { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 700; }
+    form { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: border-color .25s ease, box-shadow .25s ease; }
+    form:focus-within { border-color: rgba(184,243,107,.45); box-shadow: 0 12px 34px rgba(0,0,0,.16); }
+    label { display: grid; gap: 7px; font-size: .9rem; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      outline: none;
+      background: #12131c;
+      color: var(--text);
+      padding: 12px 13px;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    input, textarea { transition: border-color .2s ease, background .2s ease; }
+    input:hover, textarea:hover { background: #151621; }
+    textarea { min-height: 130px; resize: vertical; }
+    form .button { width: 100%; cursor: pointer; }
+    .form-note { margin: 0; color: var(--muted); font-size: .83rem; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; }
+    footer a { transition: color .2s ease, transform .2s ease; }
+    footer a:hover, footer a:focus-visible { color: var(--accent); transform: translateY(-2px); }
+
+    .reveal { transition: opacity .65s ease, transform .65s cubic-bezier(.2,.75,.25,1); }
+    html.js .reveal { opacity: 0; transform: translateY(22px); }
+    html.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @keyframes hero-enter {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+
+    @media (max-width: 760px) {
+      .nav-links { gap: 14px; font-size: .82rem; }
+      .hero { min-height: 620px; }
+      section { padding: 76px 0; }
+      .intro-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .grade-grid { grid-template-columns: repeat(3, 1fr); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: auto; }
+      .skill-index { margin-bottom: 20px; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      nav { min-height: 68px; }
+      .nav-links { gap: 10px; }
+      .nav-links a:first-child { display: none; }
+      .hero h1 { font-size: 3.7rem; }
+      .grade-grid { gap: 8px; }
+      .grade { min-height: 100px; padding: 12px; }
+      footer .wrap { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      html.js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">sami<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">What I do</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Creative work from Pakistan</p>
+        <h1>Hi, I'm<br><span>Sami.</span></h1>
+        <p class="hero-copy">I'm a 17-year-old video editor, graphic designer, and online store owner. I enjoy bringing ideas to life through creative work and building my own projects.</p>
+        <div class="actions">
+          <a class="button primary" href="#skills">Explore my work</a>
+          <a class="button secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap intro-grid reveal">
+        <div>
+          <p class="eyebrow section-label">
+            <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"></circle><path d="M5 21c0-4 3-7 7-7s7 3 7 7"></path></svg></span>
+            A little about me
+          </p>
+          <h2>Curious, creative, and learning every day.</h2>
+          <div class="intro-text">
+            <p>My name is Sami. I'm 17 years old, male, and from Pakistan. I'm interested in creative work and entrepreneurship, and I spend my time editing videos, designing graphics, and running an online store.</p>
+            <p>This portfolio is a place to introduce myself and the things I do. I'm continuing to learn and develop my creative skills as I work on new projects.</p>
+          </div>
+        </div>
+        <aside class="intro-card" aria-label="Quick facts">
+          <div class="initial" aria-hidden="true">S</div>
+          <p><strong>Name</strong><br>Sami</p>
+          <p><strong>Age</strong><br>17</p>
+          <p><strong>From</strong><br>Pakistan</p>
+          <p><strong>Gender</strong><br>Male</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="wrap">
+        <p class="eyebrow section-label">
+          <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"></path><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"></path></svg></span>
+          Education
+        </p>
+        <h2 class="reveal">My school years</h2>
+        <p class="section-copy">A grade-by-grade overview of the school journey. Specific marks and school details haven't been added.</p>
+        <div class="grade-grid reveal" aria-label="Grades 1 through 12">
+          <div class="grade"><span class="grade-number">Grade 1</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 2</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 3</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 4</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 5</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 6</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 7</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 8</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 9</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 10</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 11</span><span class="grade-result">Passed</span></div>
+          <div class="grade"><span class="grade-number">Grade 12</span><span class="grade-result">Passed</span></div>
+        </div>
+        <p class="grade-note">Results are shown as provided.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <p class="eyebrow section-label">
+          <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"></path></svg></span>
+          What I do
+        </p>
+        <h2 class="reveal">Creative skills &amp; projects</h2>
+        <p class="section-copy">I work across digital media and online business, combining creative interests with hands-on projects.</p>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <span class="skill-index"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 7l2-4 5 2-1 2M11 7l2-4 5 2-1 2M7 11h10"></path></svg></span>01 / VIDEO</span>
+            <h3>Video editing</h3>
+            <p>I edit video content, shaping clips into clear, engaging stories with thoughtful pacing and polish.</p>
+          </article>
+          <article class="skill-card reveal">
+            <span class="skill-index"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"></path><circle cx="9" cy="9" r="2"></circle><path d="m20 15-5-5L5 20"></path></svg></span>02 / DESIGN</span>
+            <h3>Graphic design</h3>
+            <p>I create graphic designs and visual content to help ideas communicate with clarity and style.</p>
+          </article>
+          <article class="skill-card reveal">
+            <span class="skill-index"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13zM8 8a4 4 0 0 1 8 0"></path></svg></span>03 / BUSINESS</span>
+            <h3>Online store</h3>
+            <p>I also have an online store, giving me experience building and managing a project of my own.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid reveal">
+        <div>
+          <p class="eyebrow section-label">
+            <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg></span>
+            Let's connect
+          </p>
+          <h2>Have a project in mind?</h2>
+          <p class="contact-info">Send a message about a project, a design, video editing, or anything else you'd like to discuss.</p>
+          <a class="contact-number" href="https://wa.me/923717100374" target="_blank" rel="noopener noreferrer">WhatsApp: +92 371 7100374</a>
+        </div>
+        <form id="contact-form">
+          <label for="name">Your name
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </label>
+          <label for="email">Your email
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label for="message">Your message
+            <textarea id="message" name="message" required></textarea>
+          </label>
+          <button class="button primary" type="submit">Continue to WhatsApp</button>
+          <p class="form-note">Your message will open in WhatsApp addressed to Sami. Review it there and press Send to deliver it.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Sami. All rights reserved.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+
+      const formData = new FormData(this);
+      const message = [
+        "Hi Sami,",
+        "",
+        `My name is ${formData.get("name")}.`,
+        `My email is ${formData.get("email")}.`,
+        "",
+        formData.get("message")
+      ].join("\n");
+      const whatsappUrl = `https://wa.me/923717100374?text=${encodeURIComponent(message)}`;
+      window.location.assign(whatsappUrl);
+    });
+
+    const revealItems = document.querySelectorAll(".reveal");
+    const prefersReducedMotion = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false;
+
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      document.documentElement.classList.add("js");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    }
+  </script>
+</body>
+</html>
